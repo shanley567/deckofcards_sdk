@@ -2,11 +2,19 @@
 
 ---
 
-## Prompt
+## Prompt - Project Approach
+
 What is the best approach for the following project?
 
 ## Response
-The best approach is to treat this as three small, separable deliverables: a thin SDK that wraps the API, a game app that contains the rules, and a logging layer that makes every action visible. Keep the rules in the app and the HTTP details in the SDK. That separation is what will let you make live changes in the interview.
+
+The best approach is to treat this as three small, separable deliverables: 
+
+* A thin SDK that wraps the API
+* A Game app that contains the rules
+* A logging layer that makes every action visible.
+
+Keep the rules in the app and the HTTP details in the SDK. That separation is what will let you make live changes in the interview.
 
 ### Recommended Plan
 
@@ -22,7 +30,11 @@ The API is simple, so the SDK should be small and well-tested. Cover these opera
 - Draw from a named pile (`/api/deck/{deck_id}/pile/{pile}/draw/`)
 - List a pile's contents (`/api/deck/{deck_id}/pile/{pile}/list/`)
 
-Check these paths against the official documentation before you rely on them. Wrap responses in typed objects (a `Card` dataclass with `code`, `value`, `suit`, plus a `Deck` or `Pile` type), raise a custom exception when `success` is false, and add a simple retry for network errors. Mock HTTP in tests so you can demonstrate the SDK without hitting the network.
+Check these paths against the official documentation before you rely on them. 
+
+Wrap responses in typed objects (a `Card` dataclass with `code`, `value`, `suit`, plus a `Deck` or `Pile` type)
+Raise a custom exception when `success` is false, and add a simple retry for network errors.
+Mock HTTP in tests so you can demonstrate the SDK without hitting the network.
 
 ### 2. Keep the Game Rules Separate
 
@@ -69,7 +81,7 @@ Be ready to explain why you chose the SDK boundary where you did, how you handle
 
 Which language are you planning to use? If you tell me, I can suggest a folder structure and the core SDK interface for it.
 
-## Prompt
+## Prompt - Detailed Roadmap
 
 Give the step by step detailed view on how to create this project that can be easily followed.
 Do not include code yet, this should just be a detailed project roadmap.
