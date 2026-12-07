@@ -1,5 +1,8 @@
 # AI Prompts used for Project Creation
 
+Please be aware claude was used primerily alongside co-pilot for git.
+Testing and code creation will be developed using different chats to reduce hallucinations and bias.
+
 ---
 
 ## Prompt - Project Approach
@@ -184,7 +187,8 @@ Choose a small number of enhancements and finish them properly rather than addin
 2. Finalise `docs/rules.md` and `docs/api-notes.md` so they match the implementation.
 3. Review `PROMPTS.md` and make sure every prompt you used is recorded, with the decisions you made from each response.
 4. Remove any leftover debugging code, unused files, and secrets.
-5. Run everything from a clean clone to confirm the setup steps work.
+5. Run everything from a clean clone to
+6. confirm the setup steps work.
 
 ### Phase 11: Publish
 
