@@ -77,8 +77,8 @@ No API key is required.
 Clone the repository and create a virtual environment:
 
 ```bash
-git clone <repository-url>
-cd <repository-directory>
+git clone https://github.com/shanley567/deckofcards_sdk
+cd deckofcards_sdk
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt  # [confirm file name]
