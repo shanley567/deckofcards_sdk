@@ -247,5 +247,5 @@ AI assistance was used to plan the design, draft code, write tests, and draft do
 
 To reduce hallucination and other associated AI problems, different AI models were used to ensure the project is fully created and optimised. The LLMs used were:
 
-- Claude Haiku (separate chats for code creation and pytest creation to allow repeatable testing)
+- Claude Haiku 5.5 (separate chats for code creation and pytest creation to allow repeatable testing)
 - Co-Pilot for Git for code optimisations
