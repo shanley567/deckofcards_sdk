@@ -203,3 +203,49 @@ Choose a small number of enhancements and finish them properly rather than addin
 2. Prepare to explain your SDK boundary, your error handling, how the rules are separated, and how you tested the King rule.
 3. Prepare to discuss what you would change for production, such as caching, rate limiting, and stronger validation.
 4. Be ready to talk through your prompt log and where you accepted, changed, or rejected AI suggestions.
+
+## Prompt - Workflows
+Cefore continuing to phase 4, help me enable a workflow that runs on code pull requests , and need to pass before they can be merged to main.
+Give the workflow code and also explain how to enable the most production worthy settings in git.
+
+## Response
+Add the workflow below as .github/workflows/ci.yml. Then make its aggregate job, All checks, a required status check on main. Merging is blocked until lint and tests pass on every pull request.
+
+Branch protection for main
+Go to Settings → Rules → Rulesets → New branch ruleset. Set the target to the default branch (main), set enforcement to Active, and enable the rules below. A ruleset is preferable to the older branch protection page because it can be exported and reviewed as code.
+
+Rule	Setting	Why it matters
+Restrict deletions	On	Stops anyone deleting main.
+Require linear history	On	Keeps history readable and makes reverts simple. Pair it with squash merges.
+Require a pull request before merging	On	No direct pushes to main, even from maintainers.
+Required approvals	1	A second person reviews each change. See the note below if you work alone.
+Dismiss stale approvals on new commits	On	An approval only covers the code that was reviewed.
+Require approval of the most recent push	On	The reviewer approves the final version, not an earlier one.
+Require conversation resolution	On	Review comments must be addressed before merge.
+Require status checks to pass	On, with All checks selected	Merge is blocked unless lint and every test job pass.
+Require branches to be up to date	On	The PR is tested against the current main, which catches integration breaks.
+Block force pushes	On	Protects history from being rewritten.
+Require signed commits	Optional	Proves who authored each commit. Enable it if your team uses GPG or SSH signing.
+Include administrators	On	The rules also apply to repository admins. Without this, admins can bypass the checks.
+The All checks option only appears in the status check list after the workflow has run at least once. Open a pull request first, let the workflow finish, and then add the check to the ruleset.
+
+If you work alone, GitHub does not let you approve your own pull request. Set required approvals to 0 for now. Keep the pull request requirement and the status checks, which still block broken code. Raise the approval count once someone else reviews your work.
+
+Repository settings
+Go to Settings and check the following.
+
+General
+Under Pull Requests, allow squash merging only, and turn off merge commits and rebase merging. This pairs with linear history.
+Enable Automatically delete head branches so merged branches don't accumulate.
+Actions
+Under Actions → General → Workflow permissions, select Read repository contents permission. Each workflow then gets read-only access unless it asks for more.
+Turn off Allow GitHub Actions to create and approve pull requests.
+Under Fork pull request workflows, select Require approval for first-time contributors. Public repositories run workflows from forks, so this stops unknown code from running without a maintainer's approval.
+Security
+Enable Dependabot alerts and Dependabot security updates.
+Enable Secret scanning and Push protection. Push protection blocks commits that contain credentials before they reach the remote.
+Enable Private vulnerability reporting so people can report security issues without opening a public issue.
+Before you rely on it
+Confirm that requirements-dev.txt exists and includes pytest, ruff, and mypy. The workflow fails if it is missing.
+Add a ruff configuration and a mypy configuration to pyproject.toml, or the lint and type steps will use defaults that may not match your code style.
+Run the workflow once on a test branch to confirm it passes, then check that All checks appears in the ruleset's status check list.
